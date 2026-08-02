@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>七宗罪 · 灵魂镜像</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #0A0A0A;
+      --gold: #D4AF37;
+      --gold-dim: #b8962e;
+      --red: #8B0000;
+      --text-light: #e8e0d4;
+      --text-muted: #9a8e82;
+      --card-bg: rgba(20, 18, 16, 0.88);
+      --border-gold: rgba(212, 175, 55, 0.2);
+    }
+    body {
+      background-color: var(--black);
+      color: var(--text-light);
+      font-family: 'Noto Serif SC', 'Cinzel', serif;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.06) 0%, transparent 60%),
+                        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+      padding: 0 0 3rem 0;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #1a1818; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 12px; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 2; }
+
+    .site-header {
+      text-align: center;
+      padding: 2.2rem 0 1rem 0;
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .site-header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .site-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 2.6rem;
+      letter-spacing: 10px;
+      color: var(--gold);
+      text-shadow: 0 0 50px rgba(212, 175, 55, 0.1);
+    }
+    .site-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .site-sub span { color: var(--red); margin: 0 6px; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+    }
+    .card-glow { border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 0 40px rgba(212, 175, 55, 0.04); }
+
+    #welcome { text-align: center; padding: 3rem 1.8rem; }
+    #welcome h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, var(--gold), #f5e6b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #welcome p { color: var(--text-muted); line-height: 2; max-width: 520px; margin: 0 auto 1.6rem auto; font-size: 1.02rem; }
+    #welcome .quote {
+      font-style: italic;
+      color: var(--text-light);
+      border-left: 3px solid var(--red);
+      padding-left: 1.2rem;
+      text-align: left;
+      margin: 1.6rem auto;
+      max-width: 460px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    .btn {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 0.8rem 2.8rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.02);
+    }
+    .btn:hover { background: var(--gold); color: var(--black); box-shadow: 0 0 30px rgba(212, 175, 55, 0.15); transform: scale(1.02); }
+    .btn-red { border-color: var(--red); color: var(--red); }
+    .btn-red:hover { background: var(--red); color: #fff; box-shadow: 0 0 30px rgba(139, 0, 0, 0.25); }
+    .btn-sm { padding: 0.5rem 1.6rem; font-size: 0.75rem; }
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 2rem; }
+    .text-center { text-align: center; }
+    .flex-center { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* 契约弹窗 */
+    .covenant-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      backdrop-filter: blur(8px);
+    }
+    .covenant-overlay.open { display: flex; }
+    .covenant-box {
+      background: #141110;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 24px;
+      padding: 2.8rem 2.8rem 2.2rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      position: relative;
+    }
+    .covenant-box::before {
+      content: '⬦';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      color: var(--gold);
+      background: #141110;
+      padding: 0 12px;
+    }
+    .covenant-box h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      margin-bottom: 1.2rem;
+    }
+    .covenant-box .sigil {
+      font-size: 3rem;
+      color: var(--red);
+      opacity: 0.4;
+      margin-bottom: 0.4rem;
+    }
+    .covenant-box p {
+      color: #c9c0b4;
+      font-size: 0.95rem;
+      line-height: 2;
+      margin-bottom: 1.6rem;
+    }
+    .covenant-box .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .covenant-box .btn { min-width: 120px; }
+
+    /* 进度条 */
+    .progress-wrap {
+      margin: 0 0 1.8rem 0;
+      position: relative;
+    }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 12px;
+      transition: width 0.5s ease;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      opacity: 0.4;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .question-number {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+      opacity: 0.6;
+    }
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 1.8rem;
+      min-height: 3.8rem;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      background: rgba(255,255,255,0.015);
+      border: 1px solid rgba(212,175,55,0.06);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option:hover { background: rgba(212,175,55,0.03); border-color: rgba(212,175,55,0.15); transform: translateX(4px); }
+    .option .tag { font-family: 'Cinzel', serif; color: var(--text-muted); font-size: 0.7rem; opacity: 0.4; min-width: 22px; }
+    .option.selected { border-color: var(--gold); background: rgba(212,175,55,0.06); }
+
+    /* 结果 */
+    #result { display: none; }
+    .result-header {
+      text-align: center;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 1.8rem;
+    }
+    .result-sin { font-family: 'Cinzel', serif; font-weight: 900; font-size: 2.8rem; letter-spacing: 6px; color: var(--gold); text-shadow: 0 0 50px rgba(212,175,55,0.1); }
+    .result-title { font-size: 1.4rem; font-weight: 700; color: var(--text-light); margin-top: 2px; letter-spacing: 2px; }
+    .result-badge { display: inline-block; background: rgba(139,0,0,0.12); border: 1px solid var(--red); border-radius: 40px; padding: 0.2rem 1.4rem; font-size: 0.7rem; letter-spacing: 2px; color: var(--red); margin-top: 8px; }
+    .result-archive {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .result-archive span { opacity: 0.6; }
+
+    .radar-wrapper { display: flex; justify-content: center; margin: 1.2rem 0 1.6rem 0; }
+    #radarCanvas { width: 100%; max-width: 360px; height: auto; aspect-ratio: 1/1; background: transparent; }
+
+    .score-bars { margin: 1.2rem 0 1.6rem 0; }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+    }
+    .score-row .sname { width: 44px; color: var(--text-muted); text-align: right; font-size: 0.75rem; }
+    .score-row .track { flex: 1; height: 6px; background: rgba(255,255,255,0.04); border-radius: 12px; overflow: hidden; }
+    .score-row .track .fill { height: 100%; border-radius: 12px; background: var(--gold); transition: width 1.2s ease; width: 0%; }
+    .score-row .sval { width: 36px; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.7rem; text-align: right; }
+    .score-row.main .sname { color: var(--gold); font-weight: 700; }
+    .score-row.main .track .fill { background: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,0.15); }
+
+    .result-block {
+      background: rgba(0,0,0,0.25);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+      border-left: 3px solid var(--gold);
+    }
+    .result-block h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .result-block h4 .arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      margin-left: 8px;
+      font-size: 0.7rem;
+      opacity: 0.4;
+    }
+    .result-block h4 .arrow.open { transform: rotate(180deg); }
+    .result-block .body {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+    .result-block .body.open {
+      max-height: 900px;
+      opacity: 1;
+      padding-top: 0.8rem;
+    }
+    .result-block p {
+      line-height: 2;
+      color: #d5cdc0;
+      font-size: 0.98rem;
+      margin-bottom: 0.6rem;
+    }
+    .result-block p:last-child { margin-bottom: 0; }
+    .result-block .highlight {
+      color: var(--gold-dim);
+      font-weight: 600;
+    }
+    .result-block .insight {
+      background: rgba(212,175,55,0.04);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      margin: 0.6rem 0;
+      border-left: 2px solid rgba(212,175,55,0.15);
+    }
+    .result-block .insight strong { color: var(--gold); }
+    .result-block.red-border { border-left-color: var(--red); }
+    .result-block.red-border h4 { color: var(--red); }
+    .result-block.dim-border { border-left-color: var(--text-muted); }
+    .result-block.dim-border h4 { color: var(--text-muted); }
+
+    /* 同宗名人 */
+    .kin-section {
+      margin: 1.6rem 0;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .kin-section h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+    .kin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 560px) { .kin-grid { grid-template-columns: 1fr; } }
+    .kin-card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 14px;
+      padding: 1rem 1rem 0.8rem;
+      border: 1px solid rgba(212,175,55,0.06);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .kin-card:hover { border-color: rgba(212,175,55,0.12); }
+    .kin-card .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 0.6rem;
+      background: #2a2520;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-family: 'Cinzel', serif;
+      color: var(--text-muted);
+      border: 1px solid rgba(212,175,55,0.08);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .kin-card .kname {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .kin-card .ktag {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      opacity: 0.5;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+    .kin-card .kdesc {
+      font-size: 0.75rem;
+      color: #c9c0b4;
+      line-height: 1.6;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    /* 海报 */
+    #posterSection { margin: 1.6rem 0; text-align: center; }
+    #posterCanvas { width: 100%; max-width: 400px; height: auto; border-radius: 16px; border: 1px solid var(--border-gold); box-shadow: 0 0 40px rgba(212,175,55,0.05); }
+    .poster-actions { display: flex; gap: 12px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+    /* 百科 */
+    #encyclopedia { display: none; margin-top: 2rem; }
+    .enc-header { text-align: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.8rem; letter-spacing: 6px; color: var(--gold); margin-bottom: 1.8rem; border-bottom: 1px solid var(--border-gold); padding-bottom: 1rem; }
+    .enc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .enc-grid { grid-template-columns: 1fr; } }
+    .enc-card {
+      background: rgba(20,18,16,0.5);
+      border: 1px solid rgba(212,175,55,0.06);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .enc-card:hover { border-color: rgba(212,175,55,0.15); background: rgba(20,18,16,0.7); }
+    .enc-card .title { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.1rem; color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+    .enc-card .title .latin { font-weight: 400; font-size: 0.7rem; color: var(--text-muted); opacity: 0.5; }
+    .enc-card .detail { max-height: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.3s ease; opacity: 0; }
+    .enc-card .detail.open { max-height: 500px; opacity: 1; padding-top: 0.8rem; }
+    .enc-card .detail p { font-size: 0.9rem; line-height: 1.8; color: #cfc6b8; margin-bottom: 0.4rem; }
+    .enc-card .detail .meta { font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid rgba(212,175,55,0.05); padding-top: 0.6rem; margin-top: 0.3rem; }
+    .enc-card .detail .meta strong { color: var(--gold-dim); }
+
+    .footer-archive {
+      text-align: center;
+      padding: 1.2rem 0 0.4rem;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      opacity: 0.3;
+      letter-spacing: 2px;
+      border-top: 1px solid var(--border-gold);
+      margin-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="site-header">
+    <div class="site-title">✦ 七宗罪 ✦</div>
+    <div class="site-sub">灵魂镜像 · <span>⚔</span> 深渊之镜</div>
+  </header>
+
+  <!-- 欢迎页 -->
+  <div id="welcome" class="card card-glow">
+    <h2>你背负着哪一种黑暗？</h2>
+    <p>世人皆有罪，只是面目不同。<br>这不是审判，而是一面镜子。<br>请凭第一直觉作答——</p>
+    <div class="quote">“你的灵魂，正被哪一种黑暗轻轻拽着？”</div>
+    <button class="btn" id="startBtn">开始试炼</button>
+  </div>
+
+  <!-- 契约弹窗 -->
+  <div class="covenant-overlay" id="covenantOverlay">
+    <div class="covenant-box">
+      <div class="sigil">⬦</div>
+      <h3>灵魂契约</h3>
+      <p>吾，步入深渊之镜，直面灵魂之暗。<br>无论结果为何，皆不否认、不逃避。<br><strong style="color:var(--gold);">此乃吾之真实面目。</strong></p>
+      <div class="btn-group">
+        <button class="btn" id="covenantAccept">我接受</button>
+        <button class="btn btn-red" id="covenantDecline">我退出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 测试页 -->
+  <div id="quiz" class="hidden">
+    <div class="card">
+      <!-- 进度条 -->
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label"><span>深渊入口</span><span id="progressText">0 / 28</span></div>
+      </div>
+      <div id="questionArea">
+        <div class="question-number" id="qNum">第 1 / 28 题</div>
+        <div class="question-text" id="qText">加载中...</div>
+        <div class="options" id="optionsContainer"></div>
+      </div>
+      <div class="flex-center mt-2">
+        <button class="btn btn-sm btn-red hidden" id="prevBtn">← 上一题</button>
+        <button class="btn btn-sm hidden" id="nextBtn">下一题 →</button>
+        <button class="btn btn-sm btn-red hidden" id="submitBtn">✦ 揭示罪宗 ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="result" class="card card-glow">
+    <div class="result-header">
+      <div class="result-sin" id="mainSin">傲慢</div>
+      <div class="result-title" id="mainTitle">堕天使长</div>
+      <div class="result-badge">✦ 主罪宗 · 灵魂印记 ✦</div>
+      <div class="result-archive">
+        <span id="archiveNo">No. 2026-08-02-047</span>
+        <span id="archiveDate">归档：2026.08.02</span>
+      </div>
+    </div>
+
+    <div class="radar-wrapper"><canvas id="radarCanvas" width="400" height="400"></canvas></div>
+
+    <div class="score-bars" id="scoreBars"></div>
+
+    <div class="kin-section" id="kinSection"></div>
+
+    <!-- 分层深度解读 -->
+    <div class="result-block" id="profileBox">
+      <h4 onclick="toggleBlock(this)">◈ 第一层 · 人格画像 <span class="arrow open">▾</span></h4>
+      <div class="body open"><p id="profileText">加载中...</p></div>
+    </div>
+    <div class="result-block" id="talentBox">
+      <h4 onclick="toggleBlock(this)">◈ 第二层 · 深渊天赋 <span class="arrow open">▾</span></h4>
+      <div class="body open"><p id="talentText">加载中...</p></div>
+    </div>
+    <div class="result-block" id="roleBox">
+      <h4 onclick="toggleBlock(this)">◈ 第三层 · 地狱职位 <span class="arrow">▾</span></h4>
+      <div class="body"><p id="roleText">加载中...</p></div>
+    </div>
+    <div class="result-block red-border" id="shadowBox">
+      <h4 onclick="toggleBlock(this)">◈ 第四层 · 灵魂暗面 <span class="arrow">▾</span></h4>
+      <div class="body"><p id="shadowText">加载中...</p></div>
+    </div>
+    <div class="result-block dim-border" id="awakeBox">
+      <h4 onclick="toggleBlock(this)">◈ 第五层 · 觉醒之路 <span class="arrow">▾</span></h4>
+      <div class="body"><p id="awakeText">加载中...</p></div>
+    </div>
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin:1.4rem 0; padding:1rem 0; border-top:1px solid var(--border-gold); border-bottom:1px solid var(--border-gold);">
+      <div style="flex:1; min-width:100px;"><div style="font-size:0.6rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;">副罪宗</div><div style="font-family:'Cinzel',serif;color:var(--gold);font-weight:700;font-size:1.1rem;" id="subSin">—</div></div>
+      <div style="flex:1; min-width:100px;"><div style="font-size:0.6rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;">你最不像是</div><div style="font-family:'Cinzel',serif;color:var(--gold);font-weight:700;font-size:1.1rem;" id="leastSin">—</div></div>
+    </div>
+
+    <div id="posterSection">
+      <canvas id="posterCanvas" width="600" height="860"></canvas>
+      <div class="poster-actions">
+        <button class="btn btn-sm" id="downloadPosterBtn">⬇ 下载灵魂档案</button>
+      </div>
+    </div>
+
+    <div class="flex-center mt-2">
+      <button class="btn btn-sm" id="encyclopediaBtn">📜 了解七宗罪</button>
+      <button class="btn btn-sm btn-red" id="retestBtn">↺ 重新试炼</button>
+    </div>
+    <div class="footer-archive">⚔ 此档案已录入深渊典籍 · 不可篡改 ⚔</div>
+  </div>
+
+  <!-- 百科 -->
+  <div id="encyclopedia">
+    <div class="enc-header">⬦ 七宗罪 · 百科 ⬦</div>
+    <div class="enc-grid" id="encGrid"></div>
+    <div class="text-center mt-2"><button class="btn btn-sm btn-red" id="closeEncBtn">✕ 关闭百科</button></div>
+  </div>
+
+</div>
+
+<script>
+// ================================================================
+//  数据
+// ================================================================
+
+var SIN_KEYS = ['pride','envy','wrath','sloth','greed','gluttony','lust'];
+var SIN_NAMES = { pride:'傲慢', envy:'嫉妒', wrath:'暴怒', sloth:'懒惰', greed:'贪婪', gluttony:'暴食', lust:'色欲' };
+var SIN_TITLES = { pride:'堕天使长', envy:'镜中王者', wrath:'炼狱裁决者', sloth:'清醒的旁观者', greed:'深渊资本家', gluttony:'感官炼金师', lust:'魅惑引路人' };
+
+// ---- 同宗名人（全部替换为中国人） ----
+var KIN_DATA = {
+  pride: {
+    names: ['曹操', '李白', '张艺谋'],
+    tags: ['乱世枭雄', '诗仙', '国师'],
+    descs: [
+      '“宁教我负天下人，休教天下人负我。”—— 他的傲慢是一种生存法则，在乱世中，自信就是权力。',
+      '“仰天大笑出门去，我辈岂是蓬蒿人。”—— 他的傲慢是才华的溢出，是“天生我材必有用”的绝对信仰。',
+      '“我的电影必须是我的。”—— 他对画面的控制欲近乎偏执，他的傲慢成就了中国电影最浓烈的视觉语言。'
+    ],
+    emojis: ['⚔️', '🍶', '🎬']
+  },
+  envy: {
+    names: ['周瑜', '梅兰芳', '范冰冰'],
+    tags: ['既生瑜', '一代伶王', '红毯女王'],
+    descs: [
+      '“既生瑜，何生亮。”—— 他的嫉妒是才华与才华之间的致命碰撞，是“我本可以”的不甘。',
+      '他一生都在与“男旦”的偏见较劲，用最极致的美去回击所有轻视。—— 嫉妒是他炉火中最烈的柴。',
+      '“我不需要嫁入豪门，我自己就是豪门。”—— 她的嫉妒是对“被定义”的反叛，她用野心回击所有规则。'
+    ],
+    emojis: ['🔥', '🎭', '👑']
+  },
+  wrath: {
+    names: ['项羽', '鲁迅', '姜文'],
+    tags: ['西楚霸王', '民族脊梁', '北洋铁嘴'],
+    descs: [
+      '“力拔山兮气盖世。”—— 他的暴怒是贵族式的，是对背叛和失序的终极抗拒，宁可自刎也不低头。',
+      '“横眉冷对千夫指。”—— 他的愤怒是一把解剖刀，剖开时代的麻木与虚伪。他用笔尖宣泄着对整个民族的“恨铁不成钢”。',
+      '“让子弹再飞一会儿。”—— 他的愤怒是黑色幽默式的，是对荒诞现实的猛烈嘲讽，快意恩仇，从不憋着。'
+    ],
+    emojis: ['🗡️', '✒️', '🎞️']
+  },
+  sloth: {
+    names: ['庄子', '王菲', '梁朝伟'],
+    tags: ['逍遥散人', '空灵歌后', '眼神影帝'],
+    descs: [
+      '“吾生也有涯，而知也无涯。”—— 他的“懒”是道家的无为，是看透世事后的“不折腾”，只求精神逍遥。',
+      '“我不喜欢解释。”—— 她的“懒”是一种态度的疏离，只唱自己喜欢的歌，只在想出现的时候出现。',
+      '“我这个人比较闷。”—— 他的“懒”是内向者的盔甲，他把所有力气都用在眼神里，用最少的动作演最深的戏。'
+    ],
+    emojis: ['🎋', '🎤', '🎬']
+  },
+  greed: {
+    names: ['和珅', '沈万三', '马化腾'],
+    tags: ['贪官典范', '江南巨富', '连接一切'],
+    descs: [
+      '“富可敌国。”—— 他的贪婪是一种极致的收集癖，对财富和权力的占有欲让他成为乾隆朝最富有的影子。',
+      '“聚宝盆。”—— 他是明朝首富，他的贪婪是商业嗅觉，是“千金散尽还复来”的底气。',
+      '“连接一切。”—— 他的贪婪是生态级的，是“不够，还要更多”的互联网思维，他让世界在指尖流转。'
+    ],
+    emojis: ['💰', '🧧', '📱']
+  },
+  gluttony: {
+    names: ['苏东坡', '汪曾祺', '陈晓卿'],
+    tags: ['美食家', '生活顽童', '风味侦探'],
+    descs: [
+      '“日啖荔枝三百颗。”—— 他的“暴食”是对人间烟火的极致热爱，被贬到哪里就吃到哪里，把苦难吃成诗。',
+      '“人间草木，万物可食。”—— 他的“暴食”是一种生活美学，把家常便饭写出至高趣味。',
+      '“高端的食材往往只需要最朴素的烹饪方式。”—— 他的“暴食”是职业级的，他用镜头丈量中国味道的边界。'
+    ],
+    emojis: ['🥩', '🍲', '🎥']
+  },
+  lust: {
+    names: ['妲己', '张国荣', '汤唯'],
+    tags: ['倾国妖姬', '绝代芳华', '欲望符号'],
+    descs: [
+      '“红颜祸水。”—— 她的“色欲”是权力漩涡的起点，传说中她用美色颠覆了一个王朝，让男人为她燃烧。',
+      '“我就是我，是颜色不一样的烟火。”—— 他的“色欲”是一种跨越性别的魅惑，是雌雄同体的极致美学。',
+      '“晚秋。”—— 她的“色欲”是隐忍的、潮湿的，是眉眼间欲说还休的故事感，一种东方式的情欲张力。'
+    ],
+    emojis: ['🦊', '🎭', '🍂']
+  }
+};
+
+// ---- 深层文案（大幅扩展为深度心理分析） ----
+var SIN_DETAILS = {
+  pride: {
+    profile: '你不需要别人的认可，你只需要自己的标准。你活在一个"大多数人配不上你审美"的世界里。你挑剔、苛刻、拒绝妥协——但正是这种"不妥协"让你成为了人群中最难被忽略的存在。你不是看不起别人，你是太看得起自己。而奇妙的是，你往往配得上这份自负。<br><br>你的内心深处有一种"王者叙事"，你把自己看作自己人生的唯一作者和裁判。你对他人的评价有一种天然的免疫力，但这同时也意味着你很难真正听见反对的声音。你的自信是你的盔甲，但也可能成为你的牢笼。你内心深处害怕的是：如果我不再特别，那我还是谁？',
+    talent: '你的傲慢让你永远不会成为平庸的大多数。你敢于做别人不敢做的决定，敢于说别人不敢说的话。你天生适合做领导者——因为只有你相信"我能做到"的时候，别人也会开始相信。<br><br>你有一个隐藏的天赋：你具备一种"高度筛选能力"。你不太容易被集体情绪裹挟，你总是能在喧嚣中保持自己的判断。这种能力让你在混乱中尤其显得清醒。你不是盲目自信，你是"在充分评估后选择了相信自己"。你的傲慢来自你对自己判断力的长期验证——你确实比大多数人想得远。',
+    role: '地狱议会 · 大议长 —— 你掌管着所有堕天使的晋升与贬黜，你的标准就是地狱的标准。你的目光所及之处，就是秩序的边界。',
+    shadow: '当傲慢失控，你会从"自信"滑向"刚愎自用"。你开始听不见任何声音，因为在你眼中，所有异议都变成了"冒犯"。你会进入一种"孤岛状态"——你站在山顶，但山脚下已经空无一人。你最大的敌人不是别人，是那面只映照出自我的镜子。<br><br>你的傲慢有时会变成一种"防御性优越"——你越是在某个领域感到不安，就越会在这个领域表现出极度的固执。你会不自觉地用"贬低他人"来维持自己的位置，而真正的强者不需要通过贬低他人来证明自己。',
+    awake: '试着每周做一件"毫无光环"的事——不署名地帮助别人、默默完成一件琐事。这不是让你变得卑微，而是让你练习"不被看见"的能力。下一次被人否定时，先数三秒再开口。记住：你的王冠不需要时刻戴在头上，真正的大议长不需要每时每刻证明自己的权威。'
+  },
+  envy: {
+    profile: '你的眼睛是一台高精度的雷达。别人在享受，你在扫描。你敏锐地捕捉到谁拥有了什么、谁得到了什么、谁正在被看见。你不是小心眼，你是太想被看见。你的嫉妒背后，藏着一个极度渴望绽放的灵魂——只是你还没找到属于自己的舞台。<br><br>你的心理机制是"比较驱动型"的。你通过对比来确定自己的位置，这让你永远不安，但也让你永远清醒。你可能是那种"看到别人发朋友圈炫耀时会不自觉地计算他花了多少钱"的人——不是因为你小气，而是因为你太在乎"公平"。这种敏感让你很难被糊弄，但也让你很难真正放松。',
+    talent: '你的嫉妒让你永远不会安于现状。你是那种"别人能做到，我凭什么不能"的人。这份不甘心，是你最强大的燃料。你适合做竞品分析师、战略家、任何需要"盯住对手"的职业。<br><br>你有一项被低估的能力："共情式比较"。你不仅能看见别人拥有什么，你还能精准地判断对方是如何走到那一步的。这种能力让你在人际关系中异常敏锐——你天生懂得"换位思考"的竞争版本：你知道别人怎么赢的。这让你在商业、谈判、甚至艺术创作中，都能找到"弯道超车"的路径。',
+    role: '地狱情报局 · 首席监察官 —— 你负责监控所有堕天使的动向，没有秘密能逃过你的眼睛。你是地狱最大的"不甘心"集合体，也是所有权力更迭的见证者。',
+    shadow: '当嫉妒吞噬你，你会从"羡慕"走向"怨恨"，从"渴望"走向"破坏"。你会开始希望别人失去，而不是自己得到。这是最腐蚀灵魂的毒——因为它会让你把全部精力花在"拉低别人"上，而不是"抬高自己"。<br><br>你的嫉妒有时会变成一种"自我惩罚"——你会反复刷新别人的社交媒体，反复确认"他过得真的很好吗"，然后在深夜感到更深的焦虑。你不是真的想伤害别人，你是在用别人的光芒，一点点灼伤自己。',
+    awake: '把"为什么是他"换成"我能从他身上学到什么"。每天写下一件"今天我为自己骄傲的小事"。你的舞台不在别人身上，在你脚下。试着把"比较"的能量，转向"连接"——当你真心为别人的成功感到高兴时，那种感觉其实比你想象的要轻松。'
+  },
+  wrath: {
+    profile: '你的血液里流着岩浆。你对不公、低效、愚蠢有着零容忍的态度。你不是脾气差，你是对"本该更好"有执念。你发火不是因为失控——恰恰相反，是因为你太清楚"这件事应该怎么做"，而别人做不到让你抓狂。你的愤怒，是对"完美秩序"的渴望。<br><br>你的愤怒其实是一种"高敏感正义感"。你比大多数人更早地察觉"哪里不对劲"，你的愤怒是对这种"不对劲"的自然反应。你不是易怒，你是"对错误高度过敏"。这种过敏让你很难在混乱中保持平静，但也让你成为那个"在团队中第一个指出问题"的人。没有你的愤怒，很多错误会被掩盖。',
+    talent: '你的暴怒让你成为天然的"破局者"。你敢于掀桌子、敢于撕破脸、敢于做那个"坏人"。在需要果断决策、清理门户、打破僵局的时候，你是最值得依赖的人。<br><br>你有一种"岩浆式的创造力"——你的愤怒不是你才华的敌人，而是你的燃料。很多人在愤怒中失控，而你是在愤怒中看清方向。你的愤怒让你"不能被忽悠"，让你在关键时刻做出别人不敢做的决定。你适合做危机管理者、变革推动者、任何需要"打破旧秩序"的角色。',
+    role: '地狱执法队 · 总队长 —— 你是地狱秩序的终极维护者，任何越界者都将面对你的怒火。你的存在本身，就是对混沌的警告。',
+    shadow: '当暴怒失控，你会把"解决问题"变成"摧毁问题"，把"表达不满"变成"人身攻击"。你会在冲动中说出一生都无法收回的话。你可能会把"情绪宣泄"误认为"解决问题"，然后在事后陷入更深的懊悔。<br><br>你的愤怒有时会变成一种"正当化暴力"——你会告诉自己"我发火是因为对方太蠢了"，但真正的力量从来不需要用音量来证明。你越是在意某件事，就越需要学会"保持火力，但控制温度"。岩浆如果冲出地表，会毁灭一切；但如果在地下流动，它孕育新的山脉。',
+    awake: '在愤怒涌起时，给自己一个"暂停键"——数三秒，或者走开喝一杯冷水。记住：你控制情绪，还是情绪控制你？真正的强者不是没有愤怒，而是能在愤怒中选择"何时出手"和"何时收手"。试着把愤怒转化成文字——写下来，等三天再决定要不要发出去。'
+  },
+  sloth: {
+    profile: '你不是懒，你是懒得起劲。你看透了大部分事情的本质都是重复、无意义、不值得投入。你不是没有能力，你是没有动力——因为你找不到一个"足够值得"的理由。你的精力像一潭深水，表面平静，底下藏着巨大的能量——只是你还没决定把它用在哪里。<br><br>你的"懒"其实是一种"精明的节能机制"。你本能地计算出"这件事的投入产出比不合算"，于是你选择不做。你不是没有行动力，你是"在等待一个足够大的信号"。你的大脑在潜意识里一直在做这种计算：这是不是值得我燃烧？如果答案是"不够"，你就按兵不动。这种机制让你在很多琐事上显得懒散，但在真正重要的事情上，你往往能爆发出惊人的专注。',
+    talent: '你的懒惰让你天然具备"筛选能力"。你不会把时间浪费在低价值的事情上。一旦你找到真正想做的事，你的执行力会让所有人惊讶。你是那种"平时不动，一动惊人"的人。<br><br>你有一种"延迟爆发力"——你花大部分时间"潜伏"，但当你决定出手时，你已经积累了很久的观察和思考。你不是做事的"快枪手"，你是做事的"猎豹"。你不需要每天都勤奋，你只需要在"对的时刻"全速冲刺。这种节奏让你在创意行业、战略规划、任何需要"大思路"而非"快执行"的领域里尤其出色。',
+    role: '地狱战略室 · 首席顾问 —— 你只出方案，不执行。因为在你看来，想清楚比做出来更重要。你是地狱的"大脑"，而不是"手脚"。',
+    shadow: '当懒惰失控，你会从"思考者"变成"旁观者"，从"保留精力"变成"虚度光阴"。你会眼睁睁看着时间流走，却无动于衷。你可能会陷入一种"精致颓废"——你清楚地知道自己应该做什么，但你用"我在等待合适的时机"来麻痹自己。<br><br>你的懒惰有时会变成一种"自我设限"：你害怕"如果全力以赴还是失败了怎么办"——所以你选择"我本来就没认真做"，来保护自己的自尊。这种防御机制让你永远停留在"潜力无限"的状态，而不是"已经做成"的状态。',
+    awake: '从最小的一件"完成"开始——不是"完美"，是"完成"。今天只做5分钟，明天做6分钟。惯性比决心更重要。你要学会的，是在"不够好"的时候也能继续做下去。你不必等"100%准备好"才出发，60%就可以上路了。'
+  },
+  greed: {
+    profile: '你有一种"闻到钱味"的本能。别人看见问题，你看见机会；别人看见风险，你看见杠杆。你不是贪，你是对"可能性"上瘾。你的人生信条是：与其被动等待，不如主动收割。你在任何系统里都能找到漏洞——然后用它为自己开路。<br><br>你的贪婪其实是一种"对未来不确定性的焦虑转移"。你拼命占有更多的资源、信息、关系，是因为你内心深处相信"拥有的越多，就越安全"。你不是真的需要那些东西，你是需要"掌控感"。这种驱动让你在商业世界中如鱼得水，但也让你很难真正享受"拥有"本身——因为你的目光永远在下一个目标上。',
+    talent: '你的贪婪让你永远不会被困在底层。你擅长谈判、擅长发现被低估的价值、擅长在别人犹豫时出手。你是那种"给一个支点就能撬动地球"的人——只是你更想撬动的是别人的钱包。<br><br>你有一种"价值重构"的能力：别人看到的是垃圾，你看到的是被低估的资产；别人看到的是风险，你看到的是别人不敢投的回报率。这种能力让你在投资、商业、资源整合中尤其出色。你天生懂得"用信息差获利"，你是那种"在拍卖会上最后一秒举牌"的人。',
+    role: '地狱证券交易所 · 首席操盘手 —— 你掌管着所有灵魂的交易与估值，每一笔买卖都逃不过你的计算。你是地狱最懂"价值"的人。',
+    shadow: '当贪婪失控，你会把"需要"和"想要"混为一谈，把"占有"当作"幸福"。你会在追逐下一个目标时，丢掉手中已经拥有的珍宝。你会发现自己越来越富有，但越来越"不满"——因为你的欲望系统里没有"足够"这个选项。<br><br>你的贪婪有时会变成一种"关系货币化"——你会不自觉地计算每段关系的"价值"，把朋友、伴侣、甚至家人都放在一个隐形的"资产负债表"里。你不是没有感情，你是太习惯"用回报率思考"。这让你在商业上聪明，但在人与人的联结上，你可能会走得很孤独。',
+    awake: '在不必给的时候，给出去。不为什么，只为了练习"信任丰盛"。每周做一次"不计算回报"的付出。试着把"我要得到"换成"我已经拥有"。你真正缺少的，可能不是更多的东西，而是"对已拥有之物的感知力"。'
+  },
+  gluttony: {
+    profile: '你活得很"满"。你喜欢好吃的东西、好看的画面、好听的声音——你迷恋一切能让感官沸腾的体验。你不是自制力差，你是太懂得如何取悦自己。你的人生哲学是：既然活着，就要彻底地活着。你比大多数人更接近"活在当下"的真谛——只是偶尔会活过头。<br><br>你的"暴食"其实是一种"感官饥饿"。你渴望用强烈的体验来填补某种内在的空虚——不是饥饿的空虚，是"意义感"的空虚。你用美食、美酒、美景、甚至美好的关系来让自己的存在变得"厚重"。你不是被欲望控制，你是在用欲望对抗虚无。这让你在追求美好事物时有一种超越功利的热情，但也让你很难接受"平淡"。',
+    talent: '你的暴食让你成为天生的"体验大师"。你懂得品味、懂得享受、懂得在生活中找到别人忽略的快乐。你适合做美食家、策展人、内容创作者——任何需要"审美敏感度"的领域。<br><br>你有一种"感官翻译"的能力：你不仅能体验美，你还能用语言、用画面、用氛围把这种体验传达给别人。你是那种"和你一起吃饭，东西都更好吃了"的人。你的热情是传染性的，你对"活着"的庆祝会让身边的人也感到"生活值得好好过"。',
+    role: '地狱宴会厅 · 首席品鉴官 —— 你负责地狱所有宴会的品控，任何不够完美的佳肴都逃不过你的舌尖。你是地狱的"审美底线"。',
+    shadow: '当暴食失控，你会在"最后一次放纵"和"下一次最后一次"之间循环。你逐渐失去"满足感"，只剩下"麻木的吞咽"。你会发现自己在"追逐高潮"，但高潮越来越短，空虚越来越长。<br><br>你的暴食有时会变成一种"情绪代偿"：你越是在核心问题上感到无力，就越会在感官层面疯狂透支。你把"吃好喝好"当成了"过好日子"的替代品。但真正的满足从来不来自感官的叠加，而来自深层需求的回应。',
+    awake: '享受，但不沉溺。在开始之前，问自己："我真正想要的是什么？是味道，还是逃避？"练习"只吃七分饱"——无论是食物，还是任何感官体验。学会在"还有余味"的时候停止，而不是在"吃撑了"的时候后悔。'
+  },
+  lust: {
+    profile: '你有一种天然的"吸引力磁场"。你容易被美打动、被灵魂吸引、被"可能性"撩拨。你不是花心，你是太容易看见别人的光芒。你迷恋的是人与人之间那种微妙的、带电的瞬间——那种"空气突然变稠"的感觉。你活得很"带电"，而你身边的人也忍不住被你吸引。<br><br>你的"色欲"其实是一种"对深层连接的渴望"。你渴望的不是身体本身，而是通过身体达到的那种"完全在场"的状态——那一刻你们完全同步，没有任何距离。你对"新鲜感"的追逐，本质上是在追逐"第一次"的绝对真实。这让你在爱情中充满激情，但也让你很难维持一种"平静的亲密"。你的灵魂深处，总是期待下一场火花。',
+    talent: '你的色欲让你天生具备"连接力"。你懂得欣赏他人、懂得制造氛围、懂得让人感到被看见。你适合做社交家、艺术家、心理咨询师——任何需要"与人深度连接"的工作。<br><br>你有一种"同频共振"的能力：你能快速感知到对方需要什么样的关注、什么样的氛围。你不是在"勾引"别人，你是在"创造一个让关系自然发生的场"。这种能力让你在任何需要人际互动的场合都显得游刃有余——你是那种"有你在的聚会永远不会冷场"的人。',
+    role: '地狱歌剧院 · 首席指挥家 —— 你掌控着地狱所有艺术与情感的流动，每一段旋律都因你而带电。你是地狱的"灵魂共振器"。',
+    shadow: '当色欲失控，你会把他人（甚至自己）物化为"感觉的容器"。你爱上的不是那个人，而是那个人带给你的"感觉"。你会不断追逐新的刺激，却无法在平淡中扎根。<br><br>你的色欲有时会变成一种"逃离工具"：你越是无法面对现实中的困境，就越会被那些"无限可能的陌生人"吸引。你把"新的关系"当作"旧的生活"的出口，但每一次逃离后，你会发现问题还在原地等你。你爱上的是"让自己重新活过来的感觉"，而不是对面那个具体的人。',
+    awake: '练习"把欲望放在正确的联结里"。不是禁欲，而是有意识的亲密——问自己："我是被这个人吸引，还是被这种感觉吸引？"学会在"不新鲜"的关系里找到新的深度。真正的磁力不在于不断靠近新的目标，而在于在同一个人的眼睛里，永远能看到新的光芒。'
+  }
+};
+
+// ---- 28题（保持不变） ----
+var QUESTIONS = [
+  { text:'你在一个专业领域深耕多年，某天一个刚入行的新人当众指出你的方法"已经过时了"。你的第一反应是？', options:[
+    { text:'微笑着听完，心里想："等你做出成绩再说吧。"', scores:{pride:3} },
+    { text:'认真听完，回去查资料验证对方是否说对了。', scores:{} },
+    { text:'当场用专业术语反问三个问题，让他下不来台。', scores:{pride:2, wrath:1} },
+    { text:'完全不在意，甚至觉得他挺有勇气。', scores:{} }
+  ]},
+  { text:'你发了一条精心构思的朋友圈，一小时后只有寥寥几个赞。你会？', options:[
+    { text:'删掉，觉得是内容不够"高级"才没人懂。', scores:{pride:3} },
+    { text:'安慰自己"真正有品位的人本来就少"。', scores:{pride:2} },
+    { text:'反思是不是文案写得太晦涩了。', scores:{} },
+    { text:'顺手给所有好友的朋友圈都点一遍赞，提醒他们"回赞"。', scores:{greed:2} }
+  ]},
+  { text:'你被邀请参加一个你并不熟悉领域的聚会，席间大家在热烈讨论一个你很陌生的话题。你会？', options:[
+    { text:'安静观察，偶尔用通用金句接话，让人觉得你"深藏不露"。', scores:{pride:2} },
+    { text:'直接承认不了解，虚心请教。', scores:{} },
+    { text:'悄悄用手机查资料，十分钟后加入讨论。', scores:{pride:3} },
+    { text:'觉得无聊，提前离场。', scores:{sloth:2} }
+  ]},
+  { text:'你收到一份对你作品/工作成果的负面评价，措辞犀利但专业。你首先想到的是？', options:[
+    { text:'"这个人水平不行，看不懂我的意图。"', scores:{pride:3} },
+    { text:'"虽然不爽，但里面有几点说得确实对。"', scores:{} },
+    { text:'立刻找对方当面辩论。', scores:{wrath:2} },
+    { text:'截屏发给朋友吐槽："你看这人多可笑。"', scores:{pride:2} }
+  ]},
+  { text:'你最好的朋友突然告诉你，他/她拿到了一个你梦寐以求的机会（升职/留学/奖项）。你挂掉电话后的第一个念头是？', options:[
+    { text:'真心为他高兴，甚至比自己拿到还开心。', scores:{} },
+    { text:'"为什么是他/她？我明明更配。"', scores:{envy:3} },
+    { text:'开始盘算自己还有没有别的出路可以"弯道超车"。', scores:{envy:2, greed:1} },
+    { text:'情绪低落，接下来三天不想主动联系对方。', scores:{envy:2} }
+  ]},
+  { text:'刷社交媒体时，你看到一位曾经的同行晒出了与某位大人物的合影。你会？', options:[
+    { text:'放大照片确认是不是P的。', scores:{envy:3} },
+    { text:'内心不屑："攀关系罢了。"', scores:{envy:2, pride:1} },
+    { text:'截图保存，想着"也许哪天我也能用这张照片"。', scores:{greed:2} },
+    { text:'直接划走，毫无波澜。', scores:{} }
+  ]},
+  { text:'公司年会上，一位平时不起眼的同事抽中了头等大奖。全场欢呼，你坐在台下？', options:[
+    { text:'跟着鼓掌，但心里在算"这奖金够我三个月工资"。', scores:{envy:3} },
+    { text:'想："运气真好，但也就这样了。"', scores:{pride:2} },
+    { text:'很坦然，觉得概率游戏而已。', scores:{} },
+    { text:'和旁边的人窃窃私语："他肯定是内部定的。"', scores:{envy:2, wrath:1} }
+  ]},
+  { text:'你发现一个你一直讨厌的人，最近过得越来越好。这让你？', options:[
+    { text:'极度不适，会去特意搜对方的近况来"确认"是假的。', scores:{envy:3} },
+    { text:'激励自己："我绝不能输给他。"', scores:{envy:2, greed:1} },
+    { text:'无所谓，本来就不相关。', scores:{} },
+    { text:'发一条朋友圈阴阳怪气，不指名道姓。', scores:{envy:3} }
+  ]},
+  { text:'你在超市排队结账，前面一位顾客和收银员因为几毛钱吵了整整五分钟。你？', options:[
+    { text:'忍到第三分钟时直接大声说："能不能快点？"', scores:{wrath:3} },
+    { text:'内心烦躁到极点，但表面上只是叹气。', scores:{wrath:2} },
+    { text:'换一条队排。', scores:{sloth:1} },
+    { text:'觉得是收银员态度不好，站在后面那位顾客一边。', scores:{} }
+  ]},
+  { text:'你花了三个小时精心准备的一份提案，被领导一句"方向不对"全部否决，但领导没说清楚哪里不对。你会？', options:[
+    { text:'当场追问："那您觉得什么方向是对的？"语气已经带刺。', scores:{wrath:3} },
+    { text:'回到工位后猛敲键盘，在心里咒骂了八百遍。', scores:{wrath:2} },
+    { text:'冷静下来，自己复盘哪里可能出问题。', scores:{} },
+    { text:'直接摆烂："行，您说改我就改。"但接下来一周消极怠工。', scores:{sloth:2} }
+  ]},
+  { text:'开车/走路时，有人极其危险地别了你一下，差点出事。你的第一反应是？', options:[
+    { text:'猛按喇叭/大吼一声。', scores:{wrath:3} },
+    { text:'追上去想看看对方长什么样，记下车牌。', scores:{wrath:2} },
+    { text:'吓出一身冷汗，然后庆幸没出事。', scores:{} },
+    { text:'放慢速度/步伐，让自己冷静下来。', scores:{} }
+  ]},
+  { text:'你有一个合作方，每次都拖到最后期限才给反馈，这次又把你的工期压到几乎不可能完成。你？', options:[
+    { text:'直接打语音过去，语气强硬地列出所有后果。', scores:{wrath:3} },
+    { text:'把邮件抄送双方大老板，用"友好提醒"的方式施压。', scores:{wrath:2, pride:1} },
+    { text:'默默加班硬扛，但决定下次不接这个人的活儿。', scores:{} },
+    { text:'干脆不催了，拖着，看谁先急。', scores:{sloth:2} }
+  ]},
+  { text:'你定好早上6点的闹钟要晨跑，闹钟响了，外面又冷又黑。你会？', options:[
+    { text:'按掉闹钟，翻个身想"明天一定"。', scores:{sloth:3} },
+    { text:'清醒地躺着刷了40分钟手机，然后起床说"来不及了"。', scores:{sloth:2} },
+    { text:'咬牙起来跑，虽然只跑了15分钟就回来了。', scores:{} },
+    { text:'根本没定闹钟，知道自己起不来。', scores:{sloth:3} }
+  ]},
+  { text:'你手机里收藏了多少个"以后再看"的文章/视频/课程？', options:[
+    { text:'数不清，至少有上百个。', scores:{sloth:3} },
+    { text:'几十个，偶尔会清一批但从来不看。', scores:{sloth:2} },
+    { text:'很少，我一般当时就看完了。', scores:{} },
+    { text:'我根本不收藏，因为知道不会看。', scores:{sloth:2} }
+  ]},
+  { text:'你有一项重要但不紧急的任务，截止日期是三周后。你通常？', options:[
+    { text:'前两周完全不想碰，最后一晚通宵赶工。', scores:{sloth:3} },
+    { text:'每天做一点点，但进度慢得像蜗牛。', scores:{sloth:2} },
+    { text:'把任务拆解，每周完成一部分。', scores:{} },
+    { text:'前三天就做完，然后反复检查到截止日。', scores:{} }
+  ]},
+  { text:'你点外卖时，如果常吃的那家店今天不送了，你会？', options:[
+    { text:'换一家差不多的，随便吃点。', scores:{sloth:1} },
+    { text:'不吃了，反正也不太饿。', scores:{sloth:2} },
+    { text:'花10分钟搜一下新店评价，认真选。', scores:{} },
+    { text:'干脆下楼去店里吃，顺便透透气。', scores:{} }
+  ]},
+  { text:'你买了一件很贵的衣服，回到家发现另一家电商平台便宜了200块。你会？', options:[
+    { text:'立刻申请退货，然后去便宜的那家下单。', scores:{greed:3} },
+    { text:'觉得吃亏了，心情不爽但懒得退。', scores:{greed:1} },
+    { text:'安慰自己"早买早享受"。', scores:{} },
+    { text:'以后再也不去第一家买东西了。', scores:{wrath:1} }
+  ]},
+  { text:'如果有一种药，吃一颗就能让你在一年内收入翻倍，但代价是你会失去一项你最珍视的业余爱好。你会？', options:[
+    { text:'毫不犹豫地吃，爱好可以再培养。', scores:{greed:3} },
+    { text:'纠结很久，最后说服自己"先赚钱再捡回来"。', scores:{greed:2} },
+    { text:'拒绝，钱买不来真正的快乐。', scores:{} },
+    { text:'研究能不能只吃半颗。', scores:{greed:2} }
+  ]},
+  { text:'你在一场拍卖/抽奖中，有机会获得一件价值不菲的奖品，但规则是你要"转赠"一件对你很重要的私人物品作为交换。你会？', options:[
+    { text:'评估价值，如果奖品的市场价更高就换。', scores:{greed:3} },
+    { text:'用一件不怎么重要但看起来很有面子的东西去换。', scores:{greed:2} },
+    { text:'放弃，自己的东西更有意义。', scores:{} },
+    { text:'尝试和主办方讨价还价。', scores:{greed:2} }
+  ]},
+  { text:'你面前有两份工作：一份薪水很高但毫无成长空间，一份薪水一般但能让你学到很多。你选？', options:[
+    { text:'薪水高的，钱到手才是真的。', scores:{greed:3} },
+    { text:'薪水一般的，但要求对方承诺"学成后加薪"。', scores:{greed:2} },
+    { text:'薪水一般的，看重长期价值。', scores:{} },
+    { text:'都不选，继续找第三份。', scores:{greed:1} }
+  ]},
+  { text:'你面前有一整盒极品巧克力，你知道吃三块就会腻，但味道实在太诱人了。你会？', options:[
+    { text:'告诉自己"就吃一块"，然后不知不觉吃了半盒。', scores:{gluttony:3} },
+    { text:'全部吃掉，然后后悔一晚上。', scores:{gluttony:2} },
+    { text:'只拿两块，剩下的分给别人。', scores:{} },
+    { text:'拍照发朋友圈，等赞够了再吃。', scores:{pride:1} }
+  ]},
+  { text:'你最近在严格控制饮食/预算，但路过一家你最喜欢的店时，它们正好推出了"限时新品"。你会？', options:[
+    { text:'"今天就破例一次，明天再继续。"然后连着破例三天。', scores:{gluttony:3} },
+    { text:'进去只买最小份的"尝尝味道"。', scores:{gluttony:1} },
+    { text:'直接走开，控制力很强。', scores:{} },
+    { text:'买完告诉自己"这是最后一次放纵"，但心里知道不是。', scores:{gluttony:2} }
+  ]},
+  { text:'你在刷短视频/追剧时，已经凌晨1点了，你眼皮在打架，但下一集结尾留了一个巨大悬念。你会？', options:[
+    { text:'"再看一集就睡"——然后看到天亮。', scores:{gluttony:3} },
+    { text:'关掉设备，但躺在床上脑补后续剧情到3点。', scores:{gluttony:1} },
+    { text:'果断关机睡觉，第二天再看。', scores:{} },
+    { text:'倍速播放，只为了知道结局。', scores:{gluttony:2} }
+  ]},
+  { text:'你在自助餐厅，已经吃饱了，但取餐台上新上了一道你最爱吃的限量菜，而且很多人都在抢。你会？', options:[
+    { text:'冲上去抢一盘，哪怕只吃一口。', scores:{gluttony:3} },
+    { text:'算了，已经饱了，留给别人吧。', scores:{} },
+    { text:'拿一点点尝个味道。', scores:{gluttony:1} },
+    { text:'拍下别人疯抢的画面发朋友圈吐槽。', scores:{envy:2} }
+  ]},
+  { text:'你在健身房/地铁上，注意到一位外形极其符合你审美的人。你的目光会？', options:[
+    { text:'一直看，用余光锁定对方的每一个动作。', scores:{lust:3} },
+    { text:'看几眼，然后心里默默打分。', scores:{lust:2} },
+    { text:'欣赏一下，然后移开视线。', scores:{} },
+    { text:'刻意不看，但心里一直在想。', scores:{lust:2} }
+  ]},
+  { text:'你和一位异性/同性朋友相处时，对方经常有一些让你心跳加速的暧昧举动。但你清楚对方有伴侣。你会？', options:[
+    { text:'不主动不拒绝，享受这种刺激感。', scores:{lust:3} },
+    { text:'委婉暗示对方注意分寸，但心里有点失落。', scores:{lust:1} },
+    { text:'明确划清界限，保持距离。', scores:{} },
+    { text:'开始幻想"如果对方单身会怎样"。', scores:{lust:2} }
+  ]},
+  { text:'你在一部电影/小说里看到一段极其唯美但露骨的亲密戏份。你的反应是？', options:[
+    { text:'反复看/截图保存，甚至去找导演剪辑版。', scores:{lust:3} },
+    { text:'心跳加速，赶紧快进/翻页，但事后又会回忆。', scores:{lust:2} },
+    { text:'觉得拍得很艺术，单纯欣赏构图和光影。', scores:{} },
+    { text:'截图发给朋友："你看这个拍得绝了。"', scores:{lust:1, pride:1} }
+  ]},
+  { text:'如果你在一段长期关系里，遇到一个让你感觉"重新活过来"的新人，各方面都比你现在的伴侣更吸引你。你会？', options:[
+    { text:'默默在心里比较，开始对现任变得挑剔。', scores:{lust:3} },
+    { text:'主动接近新人，但用"交朋友"当借口。', scores:{lust:2, greed:1} },
+    { text:'意识到危险信号，主动远离新人，回归关系。', scores:{} },
+    { text:'纠结到失眠，最后决定"走一步看一步"。', scores:{lust:2, sloth:1} }
+  ]}
+];
+
+var ENCYCLOPEDIA = [
+  { name:'傲慢', latin:'Superbia', demon:'路西法', circle:'第一层', desc:'把自己放在高于一切的位置，贬低他人价值，渴望被仰视。', modern:'职场里的"功劳掠夺者"、社交媒体上的"凡尔赛大师"。', remedy:'谦逊——承认自己的局限，看见他人的光芒。' },
+  { name:'嫉妒', latin:'Invidia', demon:'利维坦', circle:'第二层', desc:'对他人的拥有感到痛苦，甚至希望对方失去。', modern:'看到朋友升职后心里泛酸、疯狂搜别人的薪资。', remedy:'仁爱——为他人的好而感到高兴，相信丰盛而非匮乏。' },
+  { name:'暴怒', latin:'Ira', demon:'撒旦', circle:'第五层', desc:'对不公/阻碍产生毁灭性的情绪反应，超越理性边界。', modern:'路怒症、用语言暴力"教育"犯错的下属。', remedy:'忍耐——在愤怒涌起时，给自己一个"暂停键"。' },
+  { name:'懒惰', latin:'Acedia', demon:'贝尔芬格', circle:'第四层', desc:'精神上的倦怠和冷漠，放弃应有的努力。', modern:'收藏夹里的"吃灰"课程、总说"算了"。', remedy:'勤奋——从最小的一件"完成"开始。' },
+  { name:'贪婪', latin:'Avaritia', demon:'玛门', circle:'第四层', desc:'永远觉得"不够"，把占有本身当作目的。', modern:'囤积癖、拼命赚钱但从不享受。', remedy:'慷慨——在不必给的时候，给出去。' },
+  { name:'暴食', latin:'Gula', demon:'别西卜', circle:'第三层', desc:'对感官体验的过度消费，失去"适可而止"的能力。', modern:'刷短视频到天亮、暴饮暴食后催吐。', remedy:'节制——享受，但不沉溺。' },
+  { name:'色欲', latin:'Luxuria', demon:'阿斯莫德', circle:'第二层', desc:'把他人物化为满足感官欲望的工具，忽视灵魂与联结。', modern:'过度消费色情内容、只看"条件"不看"人"。', remedy:'贞洁——把欲望放在正确的、有意义的联结里。' }
+];
+
+// ================================================================
+//  应用状态
+// ================================================================
+var state = {
+  current: 0,
+  answers: [],
+  scores: { pride:0, envy:0, wrath:0, sloth:0, greed:0, gluttony:0, lust:0 }
+};
+var $ = function(id){ return document.getElementById(id); };
+
+// ================================================================
+//  契约弹窗
+// ================================================================
+var covenantOverlay = $('covenantOverlay');
+$('startBtn').addEventListener('click', function(){
+  covenantOverlay.classList.add('open');
+});
+$('covenantAccept').addEventListener('click', function(){
+  covenantOverlay.classList.remove('open');
+  $('welcome').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  state.current = 0;
+  state.answers = [];
+  state.scores = { pride:0, envy:0, wrath:0, sloth:0, greed:0, gluttony:0, lust:0 };
+  renderQuestion();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+$('covenantDecline').addEventListener('click', function(){
+  covenantOverlay.classList.remove('open');
+});
+
+// ================================================================
+//  渲染题目
+// ================================================================
+function renderQuestion(){
+  var idx = state.current;
+  var q = QUESTIONS[idx];
+  $('qNum').textContent = '第 ' + (idx+1) + ' / ' + QUESTIONS.length + ' 题';
+  $('qText').textContent = q.text;
+  var html = '';
+  q.options.forEach(function(opt, oi){
+    var selected = state.answers[idx] === oi ? 'selected' : '';
+    var tag = String.fromCharCode(65 + oi);
+    html += '<div class="option '+selected+'" data-opt-index="'+oi+'"><span class="tag">'+tag+'</span><span>'+opt.text+'</span></div>';
+  });
+  $('optionsContainer').innerHTML = html;
+  document.querySelectorAll('.option').forEach(function(el){
+    el.addEventListener('click', function(){
+      var oi = parseInt(this.dataset.optIndex);
+      selectOption(oi);
+    });
+  });
+  updateProgress();
+  updateButtons();
+}
+
+function selectOption(index){
+  var idx = state.current;
+  state.answers[idx] = index;
+  var q = QUESTIONS[idx];
+  var scores = q.options[index].scores;
+  for(var key in scores) {
+    if(state.scores[key] === undefined) state.scores[key] = 0;
+    state.scores[key] += scores[key];
+  }
+  document.querySelectorAll('.option').forEach(function(el, i){
+    el.classList.toggle('selected', i === index);
+  });
+  updateProgress();
+  updateButtons();
+}
+
+function updateProgress(){
+  var answered = 0;
+  for(var i=0; i<state.answers.length; i++){ if(state.answers[i] !== undefined) answered++; }
+  var pct = Math.round((answered / QUESTIONS.length) * 100);
+  $('progressFill').style.width = pct + '%';
+  $('progressText').textContent = answered + ' / ' + QUESTIONS.length;
+}
+
+function updateButtons(){
+  var idx = state.current, hasAnswer = state.answers[idx] !== undefined, isLast = idx === QUESTIONS.length - 1;
+  $('prevBtn').classList.toggle('hidden', idx === 0);
+  if(isLast){
+    $('nextBtn').classList.add('hidden');
+    $('submitBtn').classList.toggle('hidden', !hasAnswer);
+  } else {
+    $('submitBtn').classList.add('hidden');
+    $('nextBtn').classList.toggle('hidden', !hasAnswer);
+  }
+}
+
+$('prevBtn').addEventListener('click', function(){
+  if(state.current > 0){ state.current--; renderQuestion(); }
+});
+$('nextBtn').addEventListener('click', function(){
+  if(state.current < QUESTIONS.length - 1){ state.current++; renderQuestion(); }
+});
+$('submitBtn').addEventListener('click', function(){
+  for(var i=0; i<state.answers.length; i++){ if(state.answers[i] === undefined){ alert('请回答所有题目后再揭示罪宗。'); return; } }
+  showResult();
+});
+
+// ================================================================
+//  结果计算 & 展示
+// ================================================================
+function computeResult(){
+  var scores = state.scores;
+  var sorted = SIN_KEYS.slice().sort(function(a,b){ return scores[b] - scores[a]; });
+  var main = sorted[0], sub = sorted[1], least = sorted[sorted.length-1];
+  var total = 0; for(var i=0;i<SIN_KEYS.length;i++) total += scores[SIN_KEYS[i]];
+  if(total === 0) total = 1;
+  var pct = {}; for(var i2=0;i2<SIN_KEYS.length;i2++) pct[SIN_KEYS[i2]] = Math.round((scores[SIN_KEYS[i2]]/total)*100);
+  return { main:main, sub:sub, least:least, pct:pct, scores:scores };
+}
+
+function showResult(){
+  var data = computeResult();
+  var main = data.main, sub = data.sub, least = data.least, scores = data.scores;
+  $('mainSin').textContent = SIN_NAMES[main];
+  $('mainTitle').textContent = SIN_TITLES[main];
+  $('subSin').textContent = SIN_NAMES[sub];
+  $('leastSin').textContent = SIN_NAMES[least];
+
+  var now = new Date();
+  var d = String(now.getFullYear()) + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  var seq = String(Math.floor(Math.random()*1000)).padStart(3,'0');
+  $('archiveNo').textContent = 'No. ' + d + '-' + seq;
+  $('archiveDate').textContent = '归档：' + d;
+
+  var det = SIN_DETAILS[main];
+  $('profileText').innerHTML = det.profile;
+  $('talentText').innerHTML = det.talent;
+  $('roleText').textContent = det.role;
+  $('shadowText').innerHTML = det.shadow;
+  $('awakeText').innerHTML = det.awake;
+
+  var maxScore = 0; for(var k in scores) if(scores[k] > maxScore) maxScore = scores[k];
+  if(maxScore === 0) maxScore = 1;
+  var barHtml = '';
+  SIN_KEYS.forEach(function(key){
+    var val = scores[key];
+    var pct = Math.round((val / maxScore) * 100);
+    var isMain = key === main;
+    barHtml += '<div class="score-row'+(isMain?' main':'')+'">'+
+      '<span class="sname">'+SIN_NAMES[key]+'</span>'+
+      '<div class="track"><div class="fill" style="width:'+pct+'%;"></div></div>'+
+      '<span class="sval">'+val+'</span></div>';
+  });
+  $('scoreBars').innerHTML = barHtml;
+
+  var kin = KIN_DATA[main];
+  var kinHtml = '<h4>◈ 你的灵魂同宗</h4><div class="kin-grid">';
+  for(var i=0; i<3; i++){
+    kinHtml += '<div class="kin-card">'+
+      '<div class="avatar" style="background:#2a2520; font-size:2.2rem;">'+kin.emojis[i]+'</div>'+
+      '<div class="kname">'+kin.names[i]+'</div>'+
+      '<div class="ktag">'+kin.tags[i]+'</div>'+
+      '<div class="kdesc">'+kin.descs[i]+'</div></div>';
+  }
+  kinHtml += '</div>';
+  $('kinSection').innerHTML = kinHtml;
+
+  drawRadar(scores);
+  drawPoster(main, scores);
+
+  $('quiz').classList.add('hidden');
+  $('result').style.display = 'block';
+  $('encyclopedia').style.display = 'none';
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ================================================================
+//  雷达图
+// ================================================================
+function drawRadar(scores){
+  var canvas = $('radarCanvas'), ctx = canvas.getContext('2d');
+  var w=400,h=400,cx=200,cy=200,radius=150;
+  ctx.clearRect(0,0,w,h);
+  var keys = SIN_KEYS, n = keys.length;
+  var maxScore = 0; for(var i=0;i<keys.length;i++) if(scores[keys[i]]>maxScore) maxScore=scores[keys[i]];
+  if(maxScore===0) maxScore=1;
+  for(var ring=1; ring<=4; ring++){
+    var r = radius * (ring/4);
+    ctx.beginPath();
+    for(var i2=0; i2<n; i2++){
+      var angle = -Math.PI/2 + (i2/n)*2*Math.PI;
+      var x = cx + r*Math.cos(angle), y = cy + r*Math.sin(angle);
+      if(i2===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(212,175,55,0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  for(var i3=0; i3<n; i3++){
+    var angle2 = -Math.PI/2 + (i3/n)*2*Math.PI;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+radius*Math.cos(angle2), cy+radius*Math.sin(angle2));
+    ctx.strokeStyle = 'rgba(212,175,55,0.06)'; ctx.lineWidth=1; ctx.stroke();
+    var lr = radius*1.12, lx = cx+lr*Math.cos(angle2), ly = cy+lr*Math.sin(angle2);
+    ctx.fillStyle = '#9a8e82'; ctx.font = '13px "Noto Serif SC", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(SIN_NAMES[keys[i3]], lx, ly);
+  }
+  var pts = [];
+  for(var i4=0; i4<n; i4++){
+    var val = scores[keys[i4]]/maxScore, r2 = radius*val, angle3 = -Math.PI/2 + (i4/n)*2*Math.PI;
+    pts.push({x: cx + r2*Math.cos(angle3), y: cy + r2*Math.sin(angle3)});
+  }
+  ctx.beginPath();
+  for(var i5=0; i5<pts.length; i5++){ if(i5===0) ctx.moveTo(pts[i5].x, pts[i5].y); else ctx.lineTo(pts[i5].x, pts[i5].y); }
+  ctx.closePath();
+  var grad = ctx.createRadialGradient(cx,cy,0,cx,cy,radius);
+  grad.addColorStop(0,'rgba(212,175,55,0.25)'); grad.addColorStop(1,'rgba(212,175,55,0.05)');
+  ctx.fillStyle = grad; ctx.fill();
+  ctx.beginPath();
+  for(var i6=0; i6<pts.length; i6++){ if(i6===0) ctx.moveTo(pts[i6].x, pts[i6].y); else ctx.lineTo(pts[i6].x, pts[i6].y); }
+  ctx.closePath();
+  ctx.strokeStyle = 'rgba(212,175,55,0.5)'; ctx.lineWidth=2; ctx.stroke();
+  for(var i7=0; i7<pts.length; i7++){ ctx.beginPath(); ctx.arc(pts[i7].x, pts[i7].y, 4, 0, 2*Math.PI); ctx.fillStyle='#D4AF37'; ctx.fill(); }
+}
+
+// ================================================================
+//  分层折叠
+// ================================================================
+function toggleBlock(el){
+  var body = el.nextElementSibling;
+  var arrow = el.querySelector('.arrow');
+  body.classList.toggle('open');
+  if(arrow) arrow.classList.toggle('open');
+}
+
+// ================================================================
+//  海报
+// ================================================================
+function drawPoster(mainKey, scores){
+  var canvas = $('posterCanvas'), ctx = canvas.getContext('2d');
+  var w=600, h=860;
+  var bgGrad = ctx.createRadialGradient(300,400,50,300,400,500);
+  bgGrad.addColorStop(0,'#1a1614'); bgGrad.addColorStop(1,'#0a0908');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = 'rgba(212,175,55,0.12)'; ctx.lineWidth=1; ctx.strokeRect(20,20,w-40,h-40);
+  ctx.fillStyle = '#D4AF37'; ctx.font = 'bold 30px "Cinzel", serif'; ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('✦ 七宗罪 ✦', 300, 44);
+  ctx.fillStyle = '#9a8e82'; ctx.font = '13px "Noto Serif SC", sans-serif'; ctx.fillText('· 灵魂镜像 · 深渊之镜 ·', 300, 84);
+
+  var mainName = SIN_NAMES[mainKey], mainTitle = SIN_TITLES[mainKey];
+  ctx.fillStyle = '#D4AF37'; ctx.font = 'bold 44px "Cinzel", serif'; ctx.textBaseline='middle';
+  ctx.fillText(mainName, 300, 160);
+  ctx.fillStyle = '#e8e0d4'; ctx.font = '22px "Noto Serif SC", sans-serif'; ctx.fillText(mainTitle, 300, 214);
+
+  ctx.strokeStyle = 'rgba(212,175,55,0.15)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(120,248); ctx.lineTo(480,248); ctx.stroke();
+
+  var cx=300, cy=380, radius2=70, keys=SIN_KEYS, n=keys.length;
+  var maxScore2=0; for(var i=0;i<keys.length;i++) if(scores[keys[i]]>maxScore2) maxScore2=scores[keys[i]];
+  if(maxScore2===0) maxScore2=1;
+  for(var ring2=1; ring2<=3; ring2++){
+    var r3 = radius2*(ring2/3);
+    ctx.beginPath();
+    for(var j2=0; j2<n; j2++){
+      var a = -Math.PI/2 + (j2/n)*2*Math.PI;
+      var x = cx + r3*Math.cos(a), y = cy + r3*Math.sin(a);
+      if(j2===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(212,175,55,0.06)'; ctx.lineWidth=0.5; ctx.stroke();
+  }
+  var pts2=[];
+  for(var i2=0; i2<n; i2++){
+    var val2 = scores[keys[i2]]/maxScore2, r4 = radius2*val2, a2 = -Math.PI/2 + (i2/n)*2*Math.PI;
+    pts2.push({x: cx + r4*Math.cos(a2), y: cy + r4*Math.sin(a2)});
+  }
+  ctx.beginPath();
+  for(var i3=0; i3<pts2.length; i3++){ if(i3===0) ctx.moveTo(pts2[i3].x, pts2[i3].y); else ctx.lineTo(pts2[i3].x, pts2[i3].y); }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(212,175,55,0.12)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth=1.5; ctx.stroke();
+
+  var taglines = {
+    greed:'你看见机会，也看见深渊',
+    pride:'你站在自己的标准之上',
+    envy:'你渴望被看见，也渴望绽放',
+    wrath:'你的怒火，是对秩序的渴望',
+    sloth:'你清醒地旁观着这个世界',
+    gluttony:'你活在感官的沸点之上',
+    lust:'你让空气带电，让灵魂共振'
+  };
+  ctx.fillStyle = '#d5cdc0'; ctx.font = '16px "Noto Serif SC", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('“' + (taglines[mainKey] || '你的灵魂，自有其暗') + '”', 300, 470);
+
+  ctx.fillStyle = 'rgba(212,175,55,0.06)'; ctx.font = '10px "Cinzel", serif'; ctx.textBaseline='bottom';
+  ctx.fillText('✦ 深渊档案 · 灵魂鉴定报告 ✦', 300, 828);
+  ctx.fillStyle = 'rgba(139,0,0,0.3)'; ctx.font = '10px "Noto Serif SC", sans-serif';
+  ctx.fillText('· 此档案已录入深渊典籍 · 不可篡改 ·', 300, 800);
+}
+
+$('downloadPosterBtn').addEventListener('click', function(){
+  var canvas = $('posterCanvas');
+  var link = document.createElement('a');
+  var now = new Date();
+  link.download = '七宗罪_灵魂档案_' + now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+$('retestBtn').addEventListener('click', function(){
+  state = { current:0, answers:[], scores:{ pride:0, envy:0, wrath:0, sloth:0, greed:0, gluttony:0, lust:0 } };
+  $('welcome').classList.remove('hidden');
+  $('quiz').classList.add('hidden');
+  $('result').style.display = 'none';
+  $('encyclopedia').style.display = 'none';
+  $('progressFill').style.width = '0%';
+  $('progressText').textContent = '0 / ' + QUESTIONS.length;
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+$('encyclopediaBtn').addEventListener('click', function(){
+  if($('encyclopedia').style.display === 'block'){ $('encyclopedia').style.display = 'none'; return; }
+  var html = '';
+  ENCYCLOPEDIA.forEach(function(item, idx){
+    html += '<div class="enc-card" data-enc-idx="'+idx+'">'+
+      '<div class="title">'+item.name+'<span class="latin">'+item.latin+'</span></div>'+
+      '<div class="detail"><p><strong>恶魔：</strong>'+item.demon+' · <strong>地狱层：</strong>'+item.circle+'</p>'+
+      '<p>'+item.desc+'</p><p><strong>现代体现：</strong>'+item.modern+'</p>'+
+      '<div class="meta"><strong>反制美德：</strong>'+item.remedy+'</div></div></div>';
+  });
+  $('encGrid').innerHTML = html;
+  document.querySelectorAll('.enc-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      this.querySelector('.detail').classList.toggle('open');
+    });
+  });
+  $('encyclopedia').style.display = 'block';
+  setTimeout(function(){ $('encyclopedia').scrollIntoView({ behavior:'smooth', block:'start' }); }, 100);
+});
+$('closeEncBtn').addEventListener('click', function(){ $('encyclopedia').style.display = 'none'; });
+
+console.log('七宗罪 · 灵魂镜像 已加载 (中国名人版)');
+</script>
+</body>
+</html>
